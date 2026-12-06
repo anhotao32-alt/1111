@@ -1,0 +1,324 @@
+<script>
+(function () {
+  'use strict';
+
+  // ---- config ----
+  var ADS_CONFIG = {
+    countryApi: 'https://api.country.is',
+    topBanner: {
+      enabled: true,
+      banners: [
+        { img: 'https://ads.adspro.name/k88-728x90.gif', link: 'https://k88.movie/khuyen-mai/the-loai/thuong-nap/?a=mswl_477d39933ea2f20247d0b6d2736bc9b8&utm_campaign=cpd&utm_source=sextop1page&utm_medium=topbanner-728x90-1&utm_term=sex' },
+        { img: 'https://ads.adspro.name/vua88-728x90.gif', link: 'https://vua88.yachts/?a=mswl_7a9f593b0a2cf359868012892a6907eb&utm_campaign=cpd&utm_source=sextop1page&utm_medium=topbanner-728x90-2&utm_term=sex' },
+        { img: 'https://ads.adspro.name/9bet-728x90.gif', link: 'https://9bet.futbol/?a=mswl_62c89486be5d6e8ab78de59697dbf72e&utm_campaign=cpd&utm_source=sextop1page&utm_medium=topbanner-728x90-3&utm_term=sex' }
+      ]
+    },
+    bottomBanner: {
+      enabled: true,
+      banners: [
+        { img: 'https://ads.adspro.name/du88-728x90.gif', link: 'https://du88.direct/?a=mswl_1b9cd9ffc38d99eceb219c47958a4737&utm_campaign=cpd&utm_source=sextop1page&utm_medium=catfish-728x90-1&utm_term=sex' },
+        { img: 'https://ads.adspro.name/lu88-728x90.gif', link: 'https://lu88.kiwi/?i=mswl_56f26ec662e7149c53911d0d73787123&utm_campaign=cpd&utm_source=sextop1page&utm_medium=catfish-728x90-2&utm_term=sex' },
+        { img: 'https://ads.adspro.name/mubet-728x90.gif', link: 'https://mubet.fans/?a=mswl_e33f0f91931d638e0f7f493597cff41d&utm_campaign=cpd&utm_source=sextop1page&utm_medium=catfish-728x90-3&utm_term=sex' }
+      ]
+    },
+    underPlayerBanner: {
+      enabled: true,
+      banners: [
+        { img: 'https://ads.adspro.name/ku88-728x90.gif', link: 'https://ku88.gift/?a=mswl_79b57c4edf178cec34b7b876b6528959&utm_campaign=cpd&utm_source=sextop1page&utm_medium=under-player-728x90-1&utm_term=sex' },
+        { img: 'https://ads.adspro.name/du88-728x90.gif', link: 'https://du88.direct/?a=mswl_4695f10d1fa75f4d2df811dff9a3dc85&utm_campaign=cpd&utm_source=sextop1page&utm_medium=under-player-728x90-2&utm_term=sex' },
+        { img: 'https://ads.adspro.name/789-728x90.gif', link: 'https://789club.hosting/?a=mswl_b74d2ee23c5e5d1a69f2284c526b09b3&utm_campaign=cpd&utm_source=sextop1page&utm_medium=under-player-728x90-3&utm_term=sex' }
+      ]
+    },
+    popBanner: {
+      enabled: true,
+      banners: [
+        { img: 'https://ads.adspro.name/tx88-300x300.gif', link: 'https://tx88.systems/?a=mswl_902537a9cbd7159b3607f39f2c9c48b0&utm_campaign=cpd&utm_source=sextop1page&utm_medium=preload-300x300-1&utm_term=giftcode' },
+        { img: 'https://ads.adspro.name/9bet-300x300.gif', link: 'https://9bet.futbol/?a=mswl_eab13e9343bc79243b2b698179ede485&utm_campaign=cpd&utm_source=sextop1page&utm_medium=preload-300x300-2&utm_term=sex' }
+      ]
+    }
+  };
+
+  // ---- constants ----
+  var LOG_PREFIX = '[arwen-ads]';
+  var MOBILE_UA_RE = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i;
+  var MOBILE_BREAKPOINT_PX = 768;
+  var SCRIPT_LOAD_TIMEOUT_MS = 8000;
+  var MAX_RETRY_COUNT = 2;
+  var RETRY_DELAY_MS = 1500;
+  var POPUP_INTERVAL_MS = 120000;
+  var POPUP_STORAGE_KEY = 'arwen_popup_last_shown';
+  var COUNTRY_CACHE_KEY = 'userCountry';
+  var SLOT_CLASS = 'arwen-ad-slot';
+
+  // ---- state ----
+  var script_state = {};
+
+  function log(level, message, context) {
+    var fn = console[level] || console.log;
+    fn.call(console, LOG_PREFIX + ' ' + message, context || '');
+  }
+
+  function detectMobile() {
+    return MOBILE_UA_RE.test(navigator.userAgent) ||
+           window.matchMedia('(max-width: ' + MOBILE_BREAKPOINT_PX + 'px)').matches;
+  }
+
+  // ---- script loader ----
+  function loadScript(src, attempt) {
+    attempt = attempt || 1;
+    if (script_state[src] === 'loaded') { return Promise.resolve(); }
+
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+
+      var timer = window.setTimeout(function () {
+        script.remove();
+        script_state[src] = 'failed';
+        if (attempt < MAX_RETRY_COUNT) {
+          log('warn', 'timeout, retry', { src: src, attempt: attempt });
+          window.setTimeout(function () {
+            loadScript(src, attempt + 1).then(resolve, reject);
+          }, RETRY_DELAY_MS);
+        } else {
+          log('error', 'load failed', { src: src, attempts: attempt });
+          reject(new Error('script load failed: ' + src));
+        }
+      }, SCRIPT_LOAD_TIMEOUT_MS);
+
+      script.onload = function () {
+        window.clearTimeout(timer);
+        script_state[src] = 'loaded';
+        resolve();
+      };
+
+      script.onerror = function () {
+        window.clearTimeout(timer);
+        script_state[src] = 'failed';
+        if (attempt < MAX_RETRY_COUNT) {
+          log('warn', 'onerror, retry', { src: src, attempt: attempt });
+          window.setTimeout(function () {
+            loadScript(src, attempt + 1).then(resolve, reject);
+          }, RETRY_DELAY_MS);
+        } else {
+          log('error', 'load failed', { src: src, attempts: attempt });
+          reject(new Error('script load failed: ' + src));
+        }
+      };
+
+      document.body.appendChild(script);
+    });
+  }
+
+  // ---- banner builder ----
+  function buildBannerNode(banner, variant_class) {
+    var wrap = document.createElement('div');
+    wrap.className = SLOT_CLASS + ' ' + variant_class;
+    wrap.style.cssText = 'width:100%;text-align:center;margin:8px 0;';
+
+    var anchor = document.createElement('a');
+    anchor.href = banner.link;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer nofollow sponsored';
+
+    var img = document.createElement('img');
+    img.src = banner.img;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.style.cssText = 'max-width:100%;height:auto;display:inline-block;';
+    img.onerror = function () {
+      log('warn', 'banner image failed', { src: banner.img });
+      wrap.remove();
+    };
+
+    anchor.appendChild(img);
+    wrap.appendChild(anchor);
+    return wrap;
+  }
+
+  function pickRandom(banners) {
+    return banners[Math.floor(Math.random() * banners.length)];
+  }
+
+  function mount(container, selector, mode) {
+    var anchor = document.querySelector(selector);
+    if (!anchor) {
+      log('warn', 'mount anchor not found', { selector: selector });
+      return;
+    }
+    if (mode === 'prepend') {
+      anchor.insertBefore(container, anchor.firstChild);
+    } else {
+      anchor.appendChild(container);
+    }
+  }
+
+  // ---- slots ----
+  function mountTop(cfg) {
+    if (!cfg || !cfg.enabled || !cfg.banners.length) { return; }
+    mount(buildBannerNode(pickRandom(cfg.banners), 'arwen-slot-top'), '.layout__left', 'prepend');
+  }
+
+  function mountBottom(cfg) {
+    if (!cfg || !cfg.enabled || !cfg.banners.length) { return; }
+    mount(buildBannerNode(pickRandom(cfg.banners), 'arwen-slot-bottom'), '.layout__left', 'append');
+  }
+
+  function mountUnderPlayer(cfg) {
+    if (!cfg || !cfg.enabled || !cfg.banners.length) { return; }
+    var node = buildBannerNode(pickRandom(cfg.banners), 'arwen-slot-under-player');
+    var player = document.querySelector('.player, .video-player, #player');
+    if (player && player.parentNode) {
+      player.parentNode.insertBefore(node, player.nextSibling);
+    } else {
+      mount(node, '.layout__left', 'prepend');
+    }
+  }
+
+  function mountPop(cfg) {
+    if (!cfg || !cfg.enabled || !cfg.banners.length) { return; }
+
+    var last_shown = 0;
+    try {
+      last_shown = parseInt(localStorage.getItem(POPUP_STORAGE_KEY) || '0', 10);
+    } catch (e) {
+      log('warn', 'localStorage read failed', e);
+    }
+    if (Date.now() - last_shown < POPUP_INTERVAL_MS) { return; }
+
+    var banner = pickRandom(cfg.banners);
+    var overlay = document.createElement('div');
+    overlay.style.cssText =
+      'position:fixed;bottom:80px;right:12px;z-index:2147483000;' +
+      'background:#fff;padding:4px;box-shadow:0 2px 12px rgba(0,0,0,.4);';
+
+    var close_btn = document.createElement('button');
+    close_btn.textContent = '\u00d7';
+    close_btn.style.cssText =
+      'position:absolute;top:-12px;right:-12px;width:24px;height:24px;' +
+      'border-radius:50%;border:none;background:#000;color:#fff;' +
+      'font-size:16px;line-height:24px;cursor:pointer;';
+    close_btn.onclick = function () {
+      overlay.remove();
+      try {
+        localStorage.setItem(POPUP_STORAGE_KEY, String(Date.now()));
+      } catch (e) {
+        log('warn', 'localStorage write failed', e);
+      }
+    };
+
+    var anchor = document.createElement('a');
+    anchor.href = banner.link;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer nofollow sponsored';
+
+    var img = document.createElement('img');
+    img.src = banner.img;
+    img.alt = '';
+    img.style.cssText = 'display:block;width:200px;height:auto;';
+    img.onerror = function () {
+      log('warn', 'pop banner failed', { src: banner.img });
+      overlay.remove();
+    };
+
+    anchor.appendChild(img);
+    overlay.appendChild(close_btn);
+    overlay.appendChild(anchor);
+    document.body.appendChild(overlay);
+  }
+
+  // ---- country ----
+  function fetchCountry() {
+    var cached = null;
+    try {
+      cached = localStorage.getItem(COUNTRY_CACHE_KEY);
+    } catch (e) {
+      log('warn', 'localStorage read failed', e);
+    }
+    if (cached) { return Promise.resolve(cached); }
+
+    return new Promise(function (resolve) {
+      var settled = false;
+      var timer = window.setTimeout(function () {
+        if (settled) { return; }
+        settled = true;
+        log('warn', 'country fetch timeout');
+        resolve(null);
+      }, SCRIPT_LOAD_TIMEOUT_MS);
+
+      fetch(ADS_CONFIG.countryApi, { credentials: 'omit' })
+        .then(function (response) {
+          if (!response.ok) { throw new Error('HTTP ' + response.status); }
+          return response.json();
+        })
+        .then(function (payload) {
+          if (settled) { return; }
+          settled = true;
+          window.clearTimeout(timer);
+          var country = (payload.country || '').toLowerCase();
+          if (country) {
+            try {
+              localStorage.setItem(COUNTRY_CACHE_KEY, country);
+            } catch (e) {
+              log('warn', 'localStorage write failed', e);
+            }
+          }
+          resolve(country || null);
+        })
+        .catch(function (error) {
+          if (settled) { return; }
+          settled = true;
+          window.clearTimeout(timer);
+          log('error', 'country fetch failed', error);
+          resolve(null);
+        });
+    });
+  }
+
+  // ---- desktop path ----
+  function runDesktopScripts() {
+    var scripts = [
+      'https://ads.adspro.name/pop-banner-ads.js',
+      'https://ads.adspro.name/top-banner-ads.js',
+      'https://ads.adspro.name/bottom-banner-ads.js',
+      'https://ads.adspro.name/popup.js',
+      'https://ads.adspro.name/under-player-ads.js'
+    ];
+    scripts.forEach(function (src) {
+      loadScript(src).catch(function () { /* logged inside loader */ });
+    });
+  }
+
+  // ---- init ----
+  function init() {
+    var is_mobile = detectMobile();
+
+    fetchCountry().then(function (country) {
+      var is_target = country === 'vn';
+
+      if (!is_target) {
+        log('info', 'skip, not target country', { country: country, mobile: is_mobile });
+        return;
+      }
+
+      if (is_mobile) {
+        mountTop(ADS_CONFIG.topBanner);
+        mountBottom(ADS_CONFIG.bottomBanner);
+        mountUnderPlayer(ADS_CONFIG.underPlayerBanner);
+        mountPop(ADS_CONFIG.popBanner);
+        log('info', 'mobile slots rendered');
+      } else {
+        runDesktopScripts();
+        log('info', 'desktop scripts requested');
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
