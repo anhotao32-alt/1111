@@ -4,7 +4,7 @@
         <title>ghuy</title>
 <meta name="description" content="Thiên đường phim sex hàng đầu, nơi các bạn thỏa thích xem sex chất lượng cao nứng nổ cặc không giới hạn - ghuy" />
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 <meta property="og:title" content="ghuy"/>
 <meta property="og:description" content="Thiên đường phim sex hàng đầu, nơi các bạn thỏa thích xem sex chất lượng cao nứng nổ cặc không giới hạn - ghuy"/>
 <meta property="og:url" content="https://ghuy.com"/>
@@ -20,7 +20,7 @@
 }
 </style>
 
-<link href="https://vnsextop1.com/assets/sex4a/css/sex4a.css?v=3" rel="stylesheet">
+
 
 <link rel="canonical" href="https://ghuy.com" />
 
@@ -36,8 +36,402 @@
   gtag('config', 'G-SQ5KWDXCW4');
 </script>
 
-<link rel="stylesheet" href="https://vnsextop1.com/build/assets/app-BcnMWHGo.css" />
-    </head>
+
+    
+
+<style id="ghuy-standalone-ui">
+  :root {
+    --theme-color: #FF3565;
+    --bg-main: #0f1117;
+    --bg-card: #181b24;
+    --bg-elevated: #222634;
+    --border-color: #2b3042;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  a:hover {
+    color: var(--theme-color);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Header */
+  #header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .header__logo__text {
+    display: inline-flex;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    text-transform: lowercase;
+  }
+
+  .header__logo__text span {
+    background: linear-gradient(135deg, #FF3565, #ff6b8b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header__mobile-menu-toggle {
+    display: none !important;
+  }
+
+  .header__form {
+    flex: 1;
+    max-width: 440px;
+  }
+
+  .header__form form {
+    display: flex;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+    padding: 2px 6px 2px 14px;
+  }
+
+  .header__form input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-size: 14px;
+    padding: 8px 4px;
+  }
+
+  .header__form input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .header__form button {
+    background: var(--theme-color);
+    border: none;
+    border-radius: 999px;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Navbar */
+  #navbar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .navbar__menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .navbar__menu__item {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    background: var(--bg-elevated);
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .navbar__menu__item:hover {
+    background: var(--theme-color);
+    color: #ffffff;
+  }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    padding-top: 20px;
+    padding-bottom: 28px;
+  }
+
+  .heading {
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+  }
+
+  .heading__title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  /* Grid Items */
+  .items {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+
+  .item:hover {
+    transform: translateY(-2px);
+    border-color: var(--theme-color);
+  }
+
+  .item__thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #1f2433, #2a3044);
+    overflow: hidden;
+    display: block;
+  }
+
+  .item__thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .item__thumbnail.img-fallback::after {
+    content: "ghuy";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.35);
+    background: radial-gradient(circle at center, #262b3d 0%, #171a24 100%);
+  }
+
+  .item__labels {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    z-index: 2;
+  }
+
+  .item__labels span {
+    background: rgba(255, 53, 101, 0.92);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .item__title {
+    padding: 8px 10px 10px;
+    display: block;
+  }
+
+  .item__title h4 {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.38;
+    color: var(--text-main);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .item:hover .item__title h4 {
+    color: var(--theme-color);
+  }
+
+  /* Sidebar */
+  .top-items__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Pagination */
+  .mt-5 {
+    margin-top: 20px;
+  }
+
+  .paginate {
+    display: flex;
+    justify-content: center;
+  }
+
+  .paginator {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .paginator__item__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+    color: var(--text-main);
+  }
+
+  .paginator__item--active .paginator__item__link,
+  .paginator__item__link:hover {
+    background: var(--theme-color);
+    border-color: var(--theme-color);
+    color: #ffffff;
+  }
+
+  /* Footer */
+  #footer {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    padding: 20px 0 28px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .footer__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .footer__menu a {
+    background: var(--bg-elevated);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    color: var(--text-main);
+  }
+
+  .footer__menu a:hover {
+    background: var(--theme-color);
+    color: #ffffff;
+  }
+
+  /* Tablet & Mobile Responsive */
+  @media (max-width: 992px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .items {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    #header {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .header__form {
+      max-width: 100%;
+    }
+    .navbar__menu {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .navbar__menu::-webkit-scrollbar {
+      display: none;
+    }
+    .heading__title {
+      font-size: 17px;
+    }
+    .items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .item__title {
+      padding: 7px 8px 9px;
+    }
+    .item__title h4 {
+      font-size: 13px;
+    }
+  }
+</style>
+
+
+</head>
     <body>
         
         <div id="header" class="container">
@@ -689,35 +1083,49 @@
     <h3 class="heading__title">Phim sex hay</h3>
 </header>
 
-<div class="top-items" x-data="list('/ajax/top/1h', true, 8)">
+
+<div class="top-items">
     <div class="top-items__wrapper">
-        <template x-for="video in data">
-            <div class="item">
-    <a         :href="video.url"
-        :title="video.title"
-                class="item__thumbnail" 
-    >
-        <img 
-                        :src="video.thumbnail_file_url || 'https://vnsextop1.com/assets/sex4a/img/video.png'" 
-            :alt="video.title" 
-                    />
-
-        <div class="item__labels">
-                            <template x-for="label in video.featured_labels">
-                    <span x-text="label"></span>
-                </template>
-                    </div>
-    </a>
-
-    <a         :href="video.url" :title="video.title"
-                class="item__title"
-    >
-                <h4 class="item__title" x-text="video.title"></h4>
+        <div class="item">
+            <a href="https://vnsextop1.com/phim-sex/em-dong-nghiep-tre-lang-lo-satsuki-nao" title="Em đồng nghiệp trẻ lẳng lơ Satsuki Nao" class="item__thumbnail">
+                <img src="https://vnsextop1.com/resize/800/2026/12/05/caee13a467fccb34a341767bbf689db3f7fb23778833c771c6553dc0c054a79a.jpg" alt="Em đồng nghiệp trẻ lẳng lơ Satsuki Nao" />
+                <div class="item__labels"><span>Vietsub</span></div>
             </a>
-</div>
-        </template>
+            <a href="https://vnsextop1.com/phim-sex/em-dong-nghiep-tre-lang-lo-satsuki-nao" title="Em đồng nghiệp trẻ lẳng lơ Satsuki Nao" class="item__title">
+                <h4>Em đồng nghiệp trẻ lẳng lơ Satsuki Nao</h4>
+            </a>
+        </div>
+        <div class="item">
+            <a href="https://vnsextop1.com/phim-sex/ban-gai-cua-anh-trai-dam-dang-da-du-toi-unpai" title="Bạn gái của anh trai dâm đảng đã dụ tôi... unpai" class="item__thumbnail">
+                <img src="https://vnsextop1.com/resize/800/2026/12/05/68ed8199694d57581b4bc0de9f2549d45c7f3e97c5c0d0f61078950da3cd0482.jpg" alt="Bạn gái của anh trai dâm đảng đã dụ tôi... unpai" />
+                <div class="item__labels"><span>Vietsub</span></div>
+            </a>
+            <a href="https://vnsextop1.com/phim-sex/ban-gai-cua-anh-trai-dam-dang-da-du-toi-unpai" title="Bạn gái của anh trai dâm đảng đã dụ tôi... unpai" class="item__title">
+                <h4>Bạn gái của anh trai dâm đảng đã dụ tôi... unpai</h4>
+            </a>
+        </div>
+        <div class="item">
+            <a href="https://vnsextop1.com/phim-sex/du-ban-gai-18-buom-sieu-mup-hong-phan-4" title="Dụ bạn gái 18 bướm siêu múp hồng - phần 4" class="item__thumbnail">
+                <img src="https://vnsextop1.com/resize/800/2026/12/04/210d84ccc791d2ae4a805c99759f2199ffbc47be57cb65b56f5a39e5a57f6921.jpg" alt="Dụ bạn gái 18 bướm siêu múp hồng - phần 4" />
+                <div class="item__labels"><span>Vietsub</span></div>
+            </a>
+            <a href="https://vnsextop1.com/phim-sex/du-ban-gai-18-buom-sieu-mup-hong-phan-4" title="Dụ bạn gái 18 bướm siêu múp hồng - phần 4" class="item__title">
+                <h4>Dụ bạn gái 18 bướm siêu múp hồng - phần 4</h4>
+            </a>
+        </div>
+        <div class="item">
+            <a href="https://vnsextop1.com/phim-sex/ong-chong-bien-thai-de-vo-yeu-ga-chich-cau-hoc-sinh-ke-ben-arai-rima" title="Ông chồng biến thái để vợ yêu gạ chịch cậu học sinh kế bên arai rima" class="item__thumbnail">
+                <img src="https://vnsextop1.com/resize/800/2026/12/04/e36ed0019a46e0b3568efd354b8795469b0e7d650142205e88f67287f403d19c.jpg" alt="Ông chồng biến thái để vợ yêu gạ chịch cậu học sinh kế bên arai rima" />
+                <div class="item__labels"><span>Vietsub</span></div>
+            </a>
+            <a href="https://vnsextop1.com/phim-sex/ong-chong-bien-thai-de-vo-yeu-ga-chich-cau-hoc-sinh-ke-ben-arai-rima" title="Ông chồng biến thái để vợ yêu gạ chịch cậu học sinh kế bên arai rima" class="item__title">
+                <h4>Ông chồng biến thái để vợ yêu gạ chịch cậu học sinh kế bên arai rima</h4>
+            </a>
+        </div>
     </div>
-</div>                            </div>
+</div>
+
+                            </div>
         </div>
 
         <footer id="footer">
@@ -742,9 +1150,42 @@
         
         ghuy là trang phim sex tổng hợp uy tín nhất hiện nay. Với đầy đủ thể loại từ Á đến Âu, cùng dàn diễn viên xinh xịn mịn và nội dung hấp dẫn. Cập nhật mới mỗi ngày!
     </div>
-</footer>        <script src="https://vnsextop1.com/build/assets/app-DrxYj6ag.js" type="module"></script>
+</footer>        
 
 <!-- Service worker script removed to prevent dead-domain redirect errors -->
         <!-- External ad scripts removed to prevent mobile redirect/DNS errors -->
-    </body>
+    
+
+<script id="ghuy-mobile-guard">
+(function() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(reg) { reg.unregister(); });
+    }).catch(function() {});
+  }
+  function handleBrokenImg(img) {
+    if (img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied = "1";
+    img.style.display = "none";
+    var parent = img.closest(".item__thumbnail");
+    if (parent) {
+      parent.classList.add("img-fallback");
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll("img").forEach(function(img) {
+      if (img.complete && img.naturalWidth === 0) {
+        handleBrokenImg(img);
+      } else {
+        img.addEventListener("error", function() {
+          handleBrokenImg(img);
+        });
+      }
+    });
+  });
+})();
+</script>
+
+
+</body>
 </html>
